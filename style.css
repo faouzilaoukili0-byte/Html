@@ -1,0 +1,169 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: dark;
+    --background: #0b120e;
+    --surface: #111b15;
+    --surface-raised: #15231a;
+    --border: #294333;
+    --text: #e2eee5;
+    --muted: #afc0b3;
+    --green: #70e394;
+}
+
+body {
+    margin: 0;
+    padding: 48px 20px 64px;
+    background: var(--background);
+    color: var(--text);
+    font-family: Consolas, "Courier New", monospace;
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.page-header {
+    max-width: 760px;
+    margin: 0 auto 44px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 16px 48px rgb(0 0 0 / 25%);
+}
+
+.terminal-bar {
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    background: #0e1711;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.terminal-dots {
+    display: flex;
+    gap: 6px;
+    position: absolute;
+    left: 15px;
+}
+
+.terminal-dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #63836d;
+}
+
+.terminal-dots i:first-child {
+    background: #e2786c;
+}
+
+.terminal-dots i:nth-child(2) {
+    background: #e8bc5c;
+}
+
+.terminal-dots i:last-child {
+    background: #70c878;
+}
+
+.terminal-content {
+    padding: 32px;
+}
+
+.eyebrow {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.prompt {
+    margin-right: 8px;
+    color: var(--green);
+}
+
+h1 {
+    margin: 0 0 12px;
+    color: var(--green);
+    font-size: clamp(1.7rem, 5vw, 2.4rem);
+}
+
+.intro {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.command-group {
+    margin-top: 36px;
+}
+
+h2 {
+    margin: 0 0 14px;
+    color: var(--green);
+    font-size: 1.2rem;
+}
+
+.commands {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.command {
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.command:hover {
+    transform: translateY(-2px);
+    border-color: var(--green);
+    background: var(--surface-raised);
+}
+
+.command code {
+    overflow-wrap: anywhere;
+    color: var(--green);
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.command p {
+    margin: 10px 0 0;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.command p code {
+    font-size: 0.95em;
+}
+
+@media (max-width: 520px) {
+    body {
+        padding: 28px 14px 40px;
+    }
+
+    .terminal-content {
+        padding: 24px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .command {
+        transition: none;
+    }
+
+    .command:hover {
+        transform: none;
+    }
+}
